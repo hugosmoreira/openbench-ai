@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -554,9 +555,13 @@ def test_a_judge_that_never_answers_stops_the_test_and_the_answers_are_kept(caps
 
 
 @pytest.mark.usefixtures("_checklists")
-def test_missing_marks_leave_a_look_open_until_they_are_there(capsys):
+def test_missing_marks_leave_a_look_open_until_they_are_there(capsys, monkeypatch):
+    # The first comparison can stop after one look, before a random order hits a failure.
+    monkeypatch.setattr("openbench.pick_looks.secrets", SimpleNamespace(randbits=lambda bits: 1))
     Fake.fails = {("judge", f"t{i}") for i in range(0, TASKS, 5)}
     assert _judged("--yes") == 0
+    (run,) = _stored_tests(ExperimentManager("experiments"))
+    assert any(("judge", task) in Fake.fails for task in run.test.tasks_at(1))
     shown = capsys.readouterr().out
     assert "strong solved more" in shown and "That can't change the result." in shown
     assert _judged("--yes", "--fresh", models=("strong", "twin")) == 0
