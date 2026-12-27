@@ -393,4 +393,236 @@ MESSAGES: dict[str, dict[str, str]] = {
         "exact_response_identity": "各轮回答一致",
         "scores_by_repetition": "得分明细",
     },
+    "pt-BR": {
+        # Navigation and shared controls
+        "language_name": "Português (Brasil)",
+        "html_lang": "pt-BR",
+        "language": "Idioma",
+        "overview": "Visão Geral",
+        "nav_compare": "Comparar",
+        "nav_groups": "Grupos",
+        "reports": "Relatórios",
+        "skip_to_content": "Pular para o conteúdo",
+        "workspace": "Área de trabalho",
+        "read_only": "Somente leitura",
+        "clear_search": "Limpar busca",
+        "search": "Buscar",
+        "pages": "Páginas",
+        "page_number": "Página {number} de {count}",
+        "previous": "Anterior",
+        "next": "Próxima",
+        # Overview and filters
+        "evaluation_overview": "Visão geral da avaliação",
+        "status": "Status",
+        "provider": "Provedor",
+        "model": "Modelo",
+        "dataset": "Conjunto de dados",
+        "group": "Grupo",
+        "active_filters": "Filtros ativos",
+        "show_all_runs": "Mostrar todas as execuções",
+        "filters": "Filtros",
+        "no_filters": "Sem filtros",
+        "all_datasets": "Todos os conjuntos de dados",
+        "compare_runs": "Comparar execuções",
+        "oldest_first": "Mais antigas primeiro",
+        "newest_first": "Mais recentes primeiro",
+        "runs": "Execuções",
+        "search_runs": "Buscar execuções ou modelos",
+        "no_runs": "Nenhuma execução encontrada.",
+        "no_runs_hint": "Limpe os filtros ou abra uma pasta com avaliações salvas.",
+        "one_run": "{count:,} execução",
+        "run_count": "{count:,} execuções",
+        "one_model": "{count:,} modelo",
+        "model_count": "{count:,} modelos",
+        "one_item": "{count:,} item avaliado",
+        "item_count": "{count:,} itens avaliados",
+        # Score charts
+        "metric": "Métrica",
+        "rep": "Rep.",
+        "run": "Execução",
+        "select_dataset": "Selecione um conjunto de dados para ver o gráfico de pontuações.",
+        "score_by_repetition": "Pontuação por repetição",
+        "run_scores": "Pontuações das execuções",
+        "metric_by_repetition": "{metric} por repetição",
+        "metric_by_run": "{metric} por execução",
+        "first_groups": "O gráfico mostra os 4 primeiros grupos",
+        "first_runs": "O gráfico mostra as 4 primeiras execuções",
+        "independent_runs": "As execuções sem grupo aparecem na tabela",
+        "group_averages": "Média por grupo",
+        "run_summary": "Resumo por execução",
+        "same_score": "Mesma pontuação em todas as repetições",
+        "range": "Intervalo",
+        "group_stability": "Estabilidade do grupo",
+        "identical_responses": "Itens com respostas idênticas",
+        "every_run": "Entre os itens com resposta em todas as repetições",
+        "score_changed": "Itens com variação na pontuação",
+        "valid_scores": "Entre os itens com pelo menos duas pontuações válidas",
+        "trend": "Tendência",
+        "trend_hint": (
+            "Execução mais antiga primeiro. Ao lado de cada pontuação, aparece a "
+            "diferença em relação à execução anterior. Um traço indica que não é possível "
+            "comparar as execuções porque as tarefas ou os critérios de pontuação mudaram."
+        ),
+        # Run list and details
+        "model_run": "Modelo / Execução",
+        "items": "Itens",
+        "scores": "Pontuações",
+        "est_cost": "Custo estimado",
+        "cost": "Custo estimado",
+        "tokens": "Tokens",
+        "estimated_tokens": "{total} (estimativa)",
+        "created": "Data de criação",
+        "rep_number": "Rep. {number}",
+        "status_completed": "Concluída",
+        "status_failed": "Com falha",
+        "status_running": "Em andamento",
+        "status_partial": "Parcial",
+        "select": "Selecionar",
+        "selected": "Seleção",
+        "clear_selection": "Limpar seleção",
+        "compare_selected": "Comparar",
+        "mock_provider": "Provedor simulado",
+        "dataset_checksum": "Soma de verificação do conjunto de dados",
+        "estimated_cost": "Custo estimado",
+        "median_latency": "Latência mediana",
+        "p95_latency": "Latência (p95)",
+        "repeat_group": "Grupo de repetições",
+        "openbench_version": "Versão do OpenBench",
+        "compare_run": "Comparar",
+        "group_link": "Grupo de repetições",
+        "all_runs": "Todas as execuções",
+        "run_details": "Detalhes da execução",
+        "field": "Campo",
+        "value": "Valor",
+        "all_samples": "Todos os itens",
+        "failed_metric": "Reprovação em alguma métrica",
+        "invalid_answer": "Resposta ausente ou inválida",
+        "samples": "Itens",
+        "search_samples": "Buscar itens",
+        "no_matching_samples": "Nenhum item encontrado",
+        "item_id": "ID",
+        "category": "Categoria",
+        "prompt": "Prompt",
+        "response": "Resposta",
+        "reference": "Resposta esperada",
+        "metrics": "Métricas",
+        # Checklist points, in the words of `runs show --item`
+        "points_of": "Critérios ({metrics})",
+        "points_marked_by": "Critérios ({metrics}) · Avaliador: {judge}",
+        "points_counts": "Pontuação: {earned}/{available} · Mínimo: {needed}",
+        "points_counts_open": (
+            "Pontuação: {earned}/{available} · Mínimo: {needed} · Pontos em aberto: {open}"
+        ),
+        "points_solved": "Tarefa resolvida. {counts}.",
+        "points_too_few": "Tarefa não resolvida por falta de pontos. {counts}.",
+        "points_one_broken": (
+            "Tarefa não resolvida. {broken} critério obrigatório não atendido. {counts}."
+        ),
+        "points_broken": (
+            "Tarefa não resolvida. {broken} critérios obrigatórios não atendidos. {counts}."
+        ),
+        "points_no_result": (
+            "Resultado indefinido. A decisão depende dos critérios que não puderam ser avaliados. "
+            "{counts}."
+        ),
+        "points_not_judged": (
+            "Tarefa não resolvida. Como a resposta está vazia ou é inválida, nenhum critério foi "
+            "avaliado."
+        ),
+        "point_kept": "atendido",
+        "point_missed": "não atendido",
+        "point_broken": "violado",
+        "point_not_marked": "não avaliado",
+        "point_marks": "{earned} de {marks}",
+        "point_must": "Obrigatório: {text}",
+        "point_must_not": "Proibido: {text}",
+        "point_avoid": "Evitar: {text}",
+        "point_quote": "Na resposta: “{quote}”",
+        "point_why": "Motivo: {reason}",
+        "point_quote_not_found": "o trecho citado pelo avaliador não está na resposta",
+        "point_quote_too_short": (
+            "o trecho citado pelo avaliador é curto demais para servir de evidência"
+        ),
+        "point_no_line": "o avaliador não informou o resultado deste critério",
+        "point_unreadable": "não foi possível interpretar a resposta do avaliador",
+        "point_call_failed": "a solicitação ao avaliador falhou",
+        "point_no_decision": "não há decisão registrada",
+        # Repeat groups
+        "repeat_groups": "Grupos de repetições",
+        "only_group": "mostrar apenas as execuções deste grupo",
+        "no_groups": "Nenhum grupo de repetições.",
+        "repetitions": "rep.",
+        "bootstrap_settings": "1.000 reamostragens por bootstrap com semente 0",
+        "compare_first_last": "Comparar a primeira execução com a última",
+        "variability": "Variabilidade",
+        "members": "Execuções do grupo",
+        "mean_of_item_means": "Média das médias por item",
+        "question_ci": "IC de 95% (perguntas)",
+        "repetition_share": "Parcela da variação atribuída às repetições",
+        "summary": "Resumo",
+        "variation_split": (
+            "As repetições explicam {repeat:.0%} da variação nas pontuações, e a escolha das "
+            "perguntas explica {items:.0%}."
+        ),
+        "no_variation": "Todas as pontuações são iguais. Não há variação a decompor.",
+        "insufficient_data": "Dados insuficientes.",
+        # Run comparison
+        "comparison_title": "Comparar execuções",
+        "comparison_description": (
+            "Compare as respostas e as pontuações salvas para o mesmo conjunto de dados."
+        ),
+        "repetition": "Repetição",
+        "baseline": "Execução de referência",
+        "candidate": "Execução candidata",
+        "swap_runs": "Trocar a ordem das execuções",
+        "compare": "Comparar",
+        "missing_id": "ID ausente ou duplicado",
+        "no_response": "Sem resposta",
+        "items_of_planned": "{items} (total previsto: {planned})",
+        "early_looks": (
+            "Estas execuções fazem parte de um teste que pode terminar antes do previsto. As "
+            "pontuações, por si só, não indicam qual modelo é melhor. Para ver o resultado, use "
+            "openbench verdict."
+        ),
+        "need_two_runs": "Salve pelo menos duas execuções para comparar.",
+        "select_two_runs": "Selecione duas execuções diferentes",
+        "run_not_found": "Execução não encontrada.",
+        "different_runs": "Escolha duas execuções diferentes.",
+        "same_dataset": (
+            "Escolha execuções do mesmo conjunto de dados. As somas de verificação devem "
+            "coincidir."
+        ),
+        "unavailable_evaluation": "Uma das avaliações salvas não está disponível.",
+        "no_shared_metrics": "As execuções não têm métricas por item em comum.",
+        "incompatible_scoring": (
+            "As configurações de pontuação não coincidem, por isso a diferença entre as "
+            "pontuações não está disponível. Compare as respostas abaixo ou escolha outra métrica."
+        ),
+        "all": "Todos",
+        "lower": "Pontuação menor",
+        "higher": "Pontuação maior",
+        "unchanged": "Sem alteração",
+        "unpaired": "Sem par",
+        "paired_mean": "Médias por execução nos itens pareados",
+        "paired_hint": (
+            "Use openbench analyze para obter intervalos de confiança e realizar testes."
+        ),
+        "find_sample": "Buscar item",
+        "pairing_rule": (
+            "Diferença = B − A. O painel só compara itens com o mesmo ID, o mesmo prompt e a "
+            "mesma resposta esperada. As duas pontuações precisam ser válidas."
+        ),
+        # Saved reports
+        "dashboard_view": "Visualização no painel",
+        "static_snapshot": "Versão estática",
+        "no_reports": "Nenhum relatório salvo",
+        "no_reports_hint": "Use --reports-dir para indicar uma pasta com arquivos JSON ou HTML.",
+        "saved_reports": "Relatórios salvos",
+        "standalone_report": "Relatório independente",
+        "no_saved_scores": "Não há pontuações salvas para as repetições.",
+        "view_current_group": "Ver grupo atual",
+        "incomplete_report": "Relatório incompleto",
+        "exact_response_identity": "Itens com respostas idênticas",
+        "scores_by_repetition": "Pontuações por repetição",
+    },
 }

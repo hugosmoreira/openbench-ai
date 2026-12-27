@@ -110,8 +110,9 @@ after a new run. The dashboard never starts a model or changes a saved run.
 ### Navigation
 
 The dashboard reads saved results on each request. It works offline without JavaScript,
-third-party fonts or a frontend build step. Select **中文** in the header (or open `/?lang=zh`)
-for Chinese navigation and controls. **EN** switches back while keeping the filters.
+third-party fonts or a frontend build step. Use the language menu in the header to choose
+**EN** (English), **中文** (Chinese) or **Português (Brasil)** (Brazilian Portuguese)
+without losing your filters. You can also open `/?lang=zh` or `/?lang=pt-BR` directly.
 Unknown language codes and missing translations fall back to English. Saved answers,
 references and report text keep their original language.
 

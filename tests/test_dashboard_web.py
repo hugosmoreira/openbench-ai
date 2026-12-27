@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
+from string import Formatter
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -12,6 +14,7 @@ from urllib.request import urlopen
 import pytest
 
 from openbench.cli import main
+from openbench.dashboard_messages import MESSAGES
 from openbench.serve import Dashboard, create_server, serve_in_thread
 
 
@@ -103,9 +106,34 @@ def test_overview_search_and_locale_keep_matching_run_links(workspace, http):
     assert "&lt;script&gt;" in http("/", q="<script>")
 
 
-def test_language_switch_uses_the_catalog_and_preserves_filters(workspace, http, monkeypatch):
-    from openbench.dashboard_messages import MESSAGES
+def test_dashboard_languages_match_english_keys_and_placeholders():
+    def fields(template):
+        return Counter(
+            (name, spec, conversion)
+            for _, name, spec, conversion in Formatter().parse(template)
+            if name is not None
+        )
 
+    english = MESSAGES["en"]
+    for language, messages in MESSAGES.items():
+        assert messages.keys() == english.keys(), language
+        for key, template in english.items():
+            assert fields(messages[key]) == fields(template), (language, key)
+
+
+def test_brazilian_portuguese_dashboard_and_language_switch(workspace, http):
+    _, a, _ = workspace
+    english = http("/", q="test-model")
+    assert 'href="/?q=test-model&amp;lang=pt-BR" lang="pt-BR">Português (Brasil)</a>' in english
+    page = http("/", q="test-model", lang="pt-BR")
+    assert '<html lang="pt-BR">' in page and "Visão geral da avaliação" in page
+    assert "Visão Geral</a>" in page
+    assert 'href="/?q=test-model"' in page
+    assert f'href="/runs/{a.run_id}?lang=pt-BR"' in page
+    assert "<th>Resposta</th>" in http(f"/runs/{a.run_id}", lang="pt-BR")
+
+
+def test_language_switch_uses_the_catalog_and_preserves_filters(workspace, http, monkeypatch):
     _, a, b = workspace
     monkeypatch.setitem(
         MESSAGES,
