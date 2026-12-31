@@ -95,12 +95,13 @@ def test_show_reference_rubric_and_files(tmp_path):
     assert all(t["reference"].startswith("reference") and t["instructions"] == "Be fair." for t in ts.tasks)
     written = prefs.write_task_set(ts, tmp_path / "out", write_csv=True)
     assert Path(written["key"]).name == "tasks.key.json"
-    tasks_text = Path(written["tasks"]).read_text()
-    assert "alpha-model-x" not in tasks_text and "display_order" not in tasks_text
+    raw = Path(written["tasks"]).read_bytes()
+    assert b"alpha-model-x" not in raw and b"display_order" not in raw
     key = prefs.load_key(written["key"])
     import hashlib
 
-    assert key["tasks_jsonl_sha256"] == hashlib.sha256(tasks_text.encode()).hexdigest()
+    assert key["tasks_jsonl_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert b"\r" not in raw
     with pytest.raises(ConfigurationError, match="overwrite"):
         prefs.write_task_set(ts, tmp_path / "out")
     with pytest.raises(ConfigurationError, match="separate"):

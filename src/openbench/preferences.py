@@ -416,7 +416,7 @@ def write_task_set(
             f"{', '.join(chosen)} has choices for the tasks that are in {out_dir} now, and they don't fit other "
             "tasks. Use another folder for the new tasks."
         )
-    write_text(tasks_path, task_set.tasks_jsonl())
+    write_text(tasks_path, task_set.tasks_jsonl(), newline="\n")
     key_file.parent.mkdir(parents=True, exist_ok=True)
     write_text(key_file, json.dumps(task_set.key, indent=2, ensure_ascii=False) + "\n")
     written = {"tasks": str(tasks_path), "key": str(key_file)}

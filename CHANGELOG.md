@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `run`, `evaluate` and `judge` say so before the first request if they send to a model elsewhere and no prices were given.
 
 ### Fixed
+- On Windows, the checksum in `tasks.key.json` now matches the bytes of `tasks.jsonl`.
 - The printed `openbench runs resume` command also names the key's variable, the cache folder and the experiments folder, if you gave them.
 - After a full disk, `suite run` says which run wasn't stored whole and that `--restart` asks everything again. `runs resume` and `verdict` say it too, in place of an unclear error.
 - A fault that a router or an Ollama server reports inside an answer counts as a failed request, not as an empty or half answer.
